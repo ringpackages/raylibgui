@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movable windows · RayLibGUI</title>
+<meta name="description" content="Windows that the user can drag, resize, minimize, maximize and close, and the window manager.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>RayLibGUI<small>GUI widgets using RayLib</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="fonts-rtl.html">Fonts and right-to-left</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-core.html">Kernel, events and functions</a>
+<a href="api-widgets.html">Widgets, grid, menus and trees</a>
+<a href="api-windows.html" class="cur">Movable windows</a>
+</nav>
+<main>
+<article>
+<h1>Movable windows</h1><p class="lead">Windows that the user can drag, resize, minimize, maximize and close, and the window manager.</p>
+<h2 id="guimovablewindow-class">GUIMovableWindow Class<a class="anchor" href="#guimovablewindow-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>init(oKernel, nX, nY, nWidth, nHeight, cTitle)</code></td><td>Create the window</td></tr><tr><td><code>addLabel(nRelX, nRelY, cText)</code></td><td>Add a label (positions are relative to the content area)</td></tr><tr><td><code>addLabelEx(nRelX, nRelY, cText, nFontSize, nColor)</code></td><td>Add a label with font size and color</td></tr><tr><td><code>addButton(nRelX, nRelY, nWidth, nHeight, cText, cHandler)</code></td><td>Add a button</td></tr><tr><td><code>addCheckbox(nRelX, nRelY, cText, lChecked)</code></td><td>Add a checkbox</td></tr><tr><td><code>addTextBox(nRelX, nRelY, nWidth, nHeight, cText)</code></td><td>Add a text box</td></tr><tr><td><code>itemText(nItem)</code>, <code>setItemText(nItem, cValue)</code>, <code>itemChecked(nItem)</code>, <code>setItemChecked(nItem, lValue)</code></td><td>Read/write content items (by adding order)</td></tr><tr><td><code>contentCount()</code></td><td>Number of content items (call it after adding an item to get its index)</td></tr><tr><td><code>toggleMaximize()</code>, <code>toggleMinimize()</code>, <code>close()</code></td><td>Window state</td></tr></tbody></table></div>
+<p>Attributes: <code>cTitle</code>, <code>lResizable</code>, <code>lClosable</code>, <code>lIsActive</code>, <code>lMaximized</code>, <code>lMinimized</code>, <code>nMinWidth</code>, <code>nMinHeight</code>, <code>nMaxBoundsX</code>, <code>nMaxBoundsY</code>, <code>nMaxBoundsB</code> (maximize area), <code>cOnClose</code>, <code>aContentItems</code>.</p>
+<h2 id="guiwindowmanager-class">GUIWindowManager Class<a class="anchor" href="#guiwindowmanager-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>init(oKernel)</code></td><td>Create the window manager</td></tr><tr><td><code>addWindow(oWindow)</code></td><td>Add a window (it becomes the active window)</td></tr><tr><td><code>removeWindow(oWindow)</code></td><td>Remove a window</td></tr><tr><td><code>getActiveWindow()</code>, <code>count()</code>, <code>findWindow(cTitle)</code></td><td>Windows information</td></tr><tr><td><code>setRightToLeft(lValue)</code></td><td>Right-to-left layout: mirror the window positions and set their <code>lRightToLeft</code></td></tr><tr><td><code>bringToFront(nIndex)</code>, <code>cycleWindows()</code></td><td>Z-order</td></tr><tr><td><code>handleMouseDown(nX, nY)</code>, <code>handleMouseDrag(nX, nY)</code>, <code>handleMouseUp()</code></td><td>Mouse events (call them from the main loop)</td></tr><tr><td><code>handleKeyboard(nKey)</code>, <code>handleCharInput(nCharCode)</code></td><td>Keyboard events for the active window</td></tr><tr><td><code>draw()</code></td><td>Draw the windows</td></tr></tbody></table></div>
+<div class="pager"><a href="api-widgets.html"><small>Previous</small>Widgets, grid, menus and trees</a><span></span></div>
+<footer class="site">RayLibGUI - GUI widgets for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

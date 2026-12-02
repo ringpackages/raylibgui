@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernel, events and functions · RayLibGUI</title>
+<meta name="description" content="The kernel, the events, the event manager, the base widget, the functions and the colors.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>RayLibGUI<small>GUI widgets using RayLib</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="fonts-rtl.html">Fonts and right-to-left</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-core.html" class="cur">Kernel, events and functions</a>
+<a href="api-widgets.html">Widgets, grid, menus and trees</a>
+<a href="api-windows.html">Movable windows</a>
+</nav>
+<main>
+<article>
+<h1>Kernel, events and functions</h1><p class="lead">The kernel, the events, the event manager, the base widget, the functions and the colors.</p>
+<h2 id="functions">Functions<a class="anchor" href="#functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>guiInitColors()</code></td><td>Restore the default (dark theme) colors</td></tr><tr><td><code>guiIsShiftDown()</code></td><td>Check if Shift is pressed</td></tr><tr><td><code>guiIsActivateKey(nKey)</code></td><td>Check if the key is ENTER, keypad ENTER or SPACE</td></tr><tr><td><code>guiClamp(nValue, nMin, nMax)</code></td><td>Limit a value to a range</td></tr><tr><td><code>guiRatio(nValue, nMin, nMax)</code></td><td>Position of the value inside the range (0.0 to 1.0)</td></tr><tr><td><code>guiTextIndexAt(oKernel, cStr, nRelX, nFontSize)</code></td><td>Cursor position (in bytes, at a character start) for an X position relative to the text start</td></tr><tr><td><code>guiUTF8Char(nCodepoint)</code></td><td>The UTF-8 string of a Unicode codepoint</td></tr><tr><td><code>guiCharCount(cStr)</code></td><td>Number of characters in a UTF-8 string</td></tr><tr><td><code>guiPrevCharPos(cStr, nPos)</code>, <code>guiNextCharPos(cStr, nPos)</code></td><td>Move a cursor position (in bytes) by one character</td></tr><tr><td><code>guiInsertChar(cStr, nPos, nCodepoint)</code></td><td>Insert a character at the cursor; returns <code>[cNewStr, nNewPos]</code></td></tr><tr><td><code>guiDeleteBefore(cStr, nPos)</code>, <code>guiDeleteAfter(cStr, nPos)</code></td><td>Backspace (returns <code>[cNewStr, nNewPos]</code>) and Delete (returns the new string)</td></tr><tr><td><code>guiFontFile(cFileName)</code></td><td>Path of a font file in the package <code>font</code> folder (installed or source folder); <code>""</code> if not found</td></tr><tr><td><code>guiUTF8Decode(cStr)</code></td><td>List of the Unicode codepoints of a UTF-8 string</td></tr><tr><td><code>guiTextLayout(cStr)</code></td><td><code>[cVisual, aItems, lParagraphRTL]</code>: the text to draw (joined Arabic letters in display order)</td></tr><tr><td><code>guiHasRTL(cStr)</code></td><td>Check if a UTF-8 string contains Arabic characters</td></tr></tbody></table></div>
+<h2 id="constants-and-globals">Constants and Globals<a class="anchor" href="#constants-and-globals">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code>GUI_SCREEN_W</code>, <code>GUI_SCREEN_H</code></td><td>Screen size (default: 1024 x 700)</td></tr><tr><td><code>GUI_EVT_NONE</code>, <code>GUI_EVT_KEY</code>, <code>GUI_EVT_MOUSE</code>, <code>GUI_EVT_CHAR</code></td><td>Event types</td></tr><tr><td><code>GUI_MENUITEM_NORMAL</code>, <code>GUI_MENUITEM_SEPARATOR</code>, <code>GUI_MENUITEM_CHECKBOX</code>, <code>GUI_MENUITEM_SUBMENU</code></td><td>Menu item types</td></tr><tr><td><code>GUI_CONTENT_LABEL</code>, <code>GUI_CONTENT_BUTTON</code>, <code>GUI_CONTENT_CHECKBOX</code>, <code>GUI_CONTENT_TEXTBOX</code></td><td>Movable window content item types</td></tr><tr><td><code>GUI_RESIZE_NONE</code>, <code>GUI_RESIZE_RIGHT</code>, <code>GUI_RESIZE_BOTTOM</code>, <code>GUI_RESIZE_CORNER</code></td><td>Movable window resize edges</td></tr></tbody></table></div>
+<h3 id="colors">Colors<a class="anchor" href="#colors">#</a></h3>
+<p><code>GUI_COLOR_BG</code>, <code>GUI_COLOR_PANEL</code>, <code>GUI_COLOR_PANEL_LIGHT</code>, <code>GUI_COLOR_BORDER</code>, <code>GUI_COLOR_BORDER_FOCUS</code>, <code>GUI_COLOR_TEXT</code>, <code>GUI_COLOR_TEXT_DIM</code>, <code>GUI_COLOR_PRIMARY</code>, <code>GUI_COLOR_PRIMARY_LIGHT</code>, <code>GUI_COLOR_PRIMARY_DARK</code>, <code>GUI_COLOR_ACCENT</code>, <code>GUI_COLOR_DANGER</code>, <code>GUI_COLOR_INPUT_BG</code>, <code>GUI_COLOR_INPUT_BORDER</code>, <code>GUI_COLOR_BUTTON</code>, <code>GUI_COLOR_BUTTON_HOVER</code>, <code>GUI_COLOR_BUTTON_PRESS</code>, <code>GUI_COLOR_SELECT</code>, <code>GUI_COLOR_SELECT_TEXT</code></p>
+<p>Assign new colors (using <code>RAYLIBColor(r, g, b, a)</code>) before creating the widgets to change the theme.</p>
+<h2 id="guikernel-class">GUIKernel Class<a class="anchor" href="#guikernel-class">#</a></h2>
+<p>RayLib rendering abstraction used by all widgets.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>init()</code></td><td>Create the kernel (reads <code>GUI_SCREEN_W</code> and <code>GUI_SCREEN_H</code>)</td></tr><tr><td><code>getScreenWidth()</code>, <code>getScreenHeight()</code></td><td>Screen size</td></tr><tr><td><code>loadFont(cFileName)</code></td><td>Use a font file for all the text (after <code>InitWindow()</code>); returns false if the file is not found</td></tr><tr><td><code>useDefaultFont()</code></td><td>Use the RayLib default font again</td></tr><tr><td><code>hasCustomFont()</code></td><td>Check if a font file is used</td></tr><tr><td><code>unloadFonts()</code></td><td>Unload the loaded font sizes (call it before <code>CloseWindow()</code>)</td></tr><tr><td><code>guiCursorX(cStr, nPos, nSize)</code></td><td>X position of the cursor at <code>nPos</code> (in bytes), right-to-left aware</td></tr><tr><td><code>guiCursorPositions(cStr, nSize)</code></td><td><code>[nBytePos, nX]</code> for every cursor position</td></tr><tr><td><code>isParagraphRTL(cStr)</code>, <code>textKey(cStr, nKey)</code></td><td>Check if a text starts with an Arabic letter; swap Left/Right for such text</td></tr><tr><td><code>guiDrawRect(nX, nY, nW, nH, nColor)</code></td><td>Filled rectangle</td></tr><tr><td><code>guiDrawRectBorder(nX, nY, nW, nH, nColor)</code></td><td>Rectangle border</td></tr><tr><td><code>guiDrawRectRounded(nX, nY, nW, nH, nRoundness, nColor)</code></td><td>Filled rounded rectangle</td></tr><tr><td><code>guiDrawRectRoundedBorder(nX, nY, nW, nH, nRoundness, nThick, nColor)</code></td><td>Rounded rectangle border</td></tr><tr><td><code>guiDrawLine(nX1, nY1, nX2, nY2, nColor)</code></td><td>Line</td></tr><tr><td><code>guiDrawText(cStr, nX, nY, nSize, nColor)</code></td><td>Text</td></tr><tr><td><code>guiMeasureText(cStr, nSize)</code></td><td>Text width</td></tr><tr><td><code>guiScissorBegin(nX, nY, nW, nH)</code>, <code>guiScissorEnd()</code></td><td>Clipping</td></tr><tr><td><code>pointInRect(nPX, nPY, nRX, nRY, nRW, nRH)</code></td><td>Check if a point is inside a rectangle</td></tr></tbody></table></div>
+<p>Attributes: <code>nFontScale</code> (font size multiplier, default 1.0), <code>nMinSpaceWidth</code> (minimum space width as part of the text size, default 0.25: some fonts have narrow spaces at small sizes)</p>
+<h2 id="guievent-class">GUIEvent Class<a class="anchor" href="#guievent-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Description</th></tr></thead><tbody><tr><td><code>nType</code></td><td>Event type (<code>GUI_EVT_KEY</code>, <code>GUI_EVT_MOUSE</code> or <code>GUI_EVT_CHAR</code>)</td></tr><tr><td><code>nKey</code></td><td>RayLib key code (key events)</td></tr><tr><td><code>nCharCode</code></td><td>Unicode codepoint of the typed character (char events, from RayLib <code>GetCharPressed()</code>)</td></tr><tr><td><code>nMouseX</code>, <code>nMouseY</code>, <code>nMouseBtn</code></td><td>Mouse position and button (mouse events)</td></tr></tbody></table></div>
+<h2 id="guieventmanager-class">GUIEventManager Class<a class="anchor" href="#guieventmanager-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>init(oKernel)</code></td><td>Create the event manager</td></tr><tr><td><code>addWidget(oWidget)</code></td><td>Register a widget (drawing order = adding order)</td></tr><tr><td><code>processInput()</code></td><td>Process the keyboard and mouse input (call it every frame)</td></tr><tr><td><code>drawAll()</code></td><td>Draw the visible widgets (combo box dropdowns and menu bars are drawn last, so they appear on top)</td></tr><tr><td><code>setFocus(oWidget)</code></td><td>Focus a widget</td></tr><tr><td><code>setFocusByIndex(nIndex)</code></td><td>Focus a widget by its index in <code>aWidgets</code></td></tr><tr><td><code>getFocused()</code></td><td>The focused widget (<code>NULL</code> if none)</td></tr><tr><td><code>focusNext()</code>, <code>focusPrev()</code></td><td>Move the focus to the next/previous visible focusable widget</td></tr><tr><td><code>setStatusBar(oStatusBar)</code></td><td>Show hints about the focused widget in a status bar</td></tr><tr><td><code>setRightToLeft(lValue)</code></td><td>Right-to-left layout: mirror the widget positions and set their <code>lRightToLeft</code></td></tr></tbody></table></div>
+<p>Attributes: <code>aWidgets</code>, <code>nFocusIndex</code>, <code>nHoveredIndex</code></p>
+<h2 id="guiwidget-class-base-class">GUIWidget Class (Base Class)<a class="anchor" href="#guiwidget-class-base-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>nX</code>, <code>nY</code>, <code>nWidth</code>, <code>nHeight</code></td><td></td><td>Position and size</td></tr><tr><td><code>cText</code></td><td><code>""</code></td><td>Text</td></tr><tr><td><code>lVisible</code></td><td><code>true</code></td><td>Visible</td></tr><tr><td><code>lEnabled</code></td><td><code>true</code></td><td>Enabled</td></tr><tr><td><code>lFocusable</code></td><td><code>true</code></td><td>Can take the focus</td></tr><tr><td><code>lFocused</code>, <code>lHovered</code></td><td><code>false</code></td><td>State (set by the event manager)</td></tr><tr><td><code>nFontSize</code></td><td><code>16</code></td><td>Font size</td></tr><tr><td><code>nTextColor</code></td><td><code>GUI_COLOR_TEXT</code></td><td>Text color</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>init(oKernel, nX, nY, nWidth, nHeight)</code></td><td>Create the widget</td></tr><tr><td><code>setText(cValue)</code>, <code>text()</code></td><td>Set/get the text</td></tr><tr><td><code>show()</code>, <code>hide()</code></td><td>Change the visibility</td></tr><tr><td><code>enable()</code>, <code>disable()</code></td><td>Enable/disable (a disabled widget doesn't take the focus, mouse or keyboard input)</td></tr><tr><td><code>isHovered()</code></td><td>Check if the mouse is over the widget</td></tr><tr><td><code>setRightToLeft(lValue)</code></td><td>Right-to-left drawing of the widget parts (<code>lRightToLeft</code> attribute)</td></tr><tr><td><code>alignX(nAreaX, nAreaWidth, nTextWidth)</code>, <code>partX(nRelX, nPartWidth)</code>, <code>visualKey(nKey)</code></td><td>Helpers for right-to-left widgets (aligned text, mirrored parts, swapped arrows)</td></tr><tr><td><code>draw()</code>, <code>handleEvent(oEvent)</code></td><td>Override in new widgets</td></tr></tbody></table></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="api-widgets.html"><small>Next</small>Widgets, grid, menus and trees</a></div>
+<footer class="site">RayLibGUI - GUI widgets for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · RayLibGUI</title>
+<meta name="description" content="A dark-themed widget toolkit for Ring on top of RayLib, with Arabic and right-to-left support.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>RayLibGUI<small>GUI widgets using RayLib</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html" class="cur">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="fonts-rtl.html">Fonts and right-to-left</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-core.html">Kernel, events and functions</a>
+<a href="api-widgets.html">Widgets, grid, menus and trees</a>
+<a href="api-windows.html">Movable windows</a>
+</nav>
+<main>
+<article>
+
+<h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>RayLibGUI is a GUI widgets library written in Ring on top of RayLib (the RingRayLib extension).</p>
+<p>It provides a dark-themed widget toolkit (buttons, text boxes, lists, grids, menus, tree views, movable windows, etc.) with keyboard and mouse support, while keeping full access to RayLib drawing functions in the same window.</p>
+<h2 id="features">Features<a class="anchor" href="#features">#</a></h2>
+<ul><li>Event manager with focus management (TAB / Shift+TAB), hover tracking, mouse clicks, drag and wheel</li><li>Widgets: Frame, Window, Label, Button, TextBox, CheckBox, ListBox, ComboBox, ProgressBar, Spinner, Slider, TabControl, Grid, StatusBar</li><li>Menu bar with dropdown menus, nested submenus, checkbox items, separators and shortcuts (keyboard: F2)</li><li>Tree view with expandable nodes</li><li>Data grid with row numbers, scrolling and inline cell editing</li><li>Movable windows (drag, resize, minimize, maximize, close) managed by a window manager (z-order)</li><li>Customizable colors (theme) using the <code>GUI_COLOR_*</code> globals and the widget color attributes</li><li>Text input using the system keyboard layout (Shift and CAPS LOCK included), stored as UTF-8</li><li>Font files (TTF/OTF) for all the widgets, with Arabic support: joined letters and right-to-left text (the Changa font is included)</li><li>Right-to-left layout for the widgets (mirrored positions, right-aligned text, menus and grids from the right)</li></ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<ul><li><a href="getting-started.html">Getting started</a>: install, screenshots, the first program and notes.</li><li><a href="fonts-rtl.html">Fonts and right-to-left</a>: font files, Arabic text and the right-to-left layout.</li><li><a href="samples.html">Samples</a>: the 11 programs of the package.</li><li>API reference: <a href="api-core.html">Kernel, events and functions</a>, <a href="api-widgets.html">Widgets, grid, menus and trees</a>, <a href="api-windows.html">Movable windows</a>.</li></ul>
+<h2 id="license">License<a class="anchor" href="#license">#</a></h2>
+<p>MIT License. The included Changa font is licensed under the SIL Open Font License 1.1.</p>
+<div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer class="site">RayLibGUI - GUI widgets for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

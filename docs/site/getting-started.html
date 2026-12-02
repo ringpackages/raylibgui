@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · RayLibGUI</title>
+<meta name="description" content="Install the package, see what it makes and write the first program.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>RayLibGUI<small>GUI widgets using RayLib</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="fonts-rtl.html">Fonts and right-to-left</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-core.html">Kernel, events and functions</a>
+<a href="api-widgets.html">Widgets, grid, menus and trees</a>
+<a href="api-windows.html">Movable windows</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package, see what it makes and write the first program.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install raylibgui from ringpackages</code></pre></div>
+<h2 id="screen-shots">Screen shots<a class="anchor" href="#screen-shots">#</a></h2>
+<figure class="shot"><img src="img/raylibgui_shot1.png" alt="Screen Shot 1" loading="lazy"><figcaption>Screen Shot 1</figcaption></figure>
+<figure class="shot"><img src="img/raylibgui_shot2.png" alt="Screen Shot 2" loading="lazy"><figcaption>Screen Shot 2</figcaption></figure>
+<h3 id="arabic-samples">Arabic samples<a class="anchor" href="#arabic-samples">#</a></h3>
+<p>Arabic text and the right-to-left layout (<code>test10_arabic_text.ring</code>):</p>
+<figure class="shot"><img src="img/raylibgui_shot3.png" alt="Screen Shot 3" loading="lazy"><figcaption>Screen Shot 3</figcaption></figure>
+<p>Arabic menus and movable windows in the right-to-left layout (<code>test11_arabic_windows.ring</code>):</p>
+<figure class="shot"><img src="img/raylibgui_shot4.png" alt="Screen Shot 4" loading="lazy"><figcaption>Screen Shot 4</figcaption></figure>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"raylibgui.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	InitWindow(GUI_SCREEN_W, GUI_SCREEN_H, <span class="s">"RayLibGUI"</span>)
+	SetTargetFPS(<span class="n">60</span>)
+
+	oKernel = <span class="k">new</span> <span class="t">GUIKernel</span>()
+	oEventManager = <span class="k">new</span> <span class="t">GUIEventManager</span>(oKernel)
+
+	oName = <span class="k">new</span> <span class="t">GUITextBox</span>(oKernel, <span class="n">20</span>, <span class="n">20</span>, <span class="n">240</span>, <span class="n">28</span>)
+	oName.<span class="f">setText</span>(<span class="s">"Ring"</span>)
+	oEventManager.<span class="f">addWidget</span>(oName)
+
+	oButton = <span class="k">new</span> <span class="t">GUIButton</span>(oKernel, <span class="n">20</span>, <span class="n">60</span>, <span class="n">100</span>, <span class="n">34</span>)
+	oButton.<span class="f">setText</span>(<span class="s">"Hello"</span>)
+	oButton.<span class="f">setOnClick</span>(<span class="k">func</span> { ? <span class="s">"Clicked!"</span> })
+	oEventManager.<span class="f">addWidget</span>(oButton)
+
+	<span class="k">while</span> !WindowShouldClose()
+		oEventManager.<span class="f">processInput</span>()
+		BeginDrawing()
+			ClearBackground(GUI_COLOR_BG)
+			oEventManager.<span class="f">drawAll</span>()
+		EndDrawing()
+	<span class="k">end</span>
+
+	CloseWindow()</code></pre></div>
+<h2 id="notes">Notes<a class="anchor" href="#notes">#</a></h2>
+<ul><li>To use another screen size, define <code>GUI_SCREEN_W</code> and <code>GUI_SCREEN_H</code> after loading the library and before creating the kernel.</li><li>Event handlers (<code>setOnClick()</code>, menu items, window buttons) are anonymous functions (or function names). Use global variables (for example <code>oStatusLabel</code>) to access widgets from these handlers.</li><li><code>addWidget()</code>, <code>addWindow()</code>, <code>addChild()</code> and <code>addRootNode()</code> keep a reference to the object, so pass a variable (not a <code>new</code> expression) and you can change the widget later using the same variable.</li><li>Widgets are drawn in the order they are added (add frames/panels before the widgets on top of them).</li><li>Text is stored as UTF-8 and the cursor moves by whole characters. The RayLib default font draws Latin characters only: use <code>oKernel.loadFont()</code> with a font file to display other characters (see Fonts below).</li><li>If you read the keyboard yourself (like <code>test06</code> and <code>test07</code>), send <code>GetCharPressed()</code> codepoints to <code>GUIWindowManager.handleCharInput()</code>.</li></ul>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="fonts-rtl.html"><small>Next</small>Fonts and right-to-left</a></div>
+<footer class="site">RayLibGUI - GUI widgets for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widgets, grid, menus and trees · RayLibGUI</title>
+<meta name="description" content="The widgets, the data grid, the menu bar and menus, and the tree view.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>RayLibGUI<small>GUI widgets using RayLib</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="fonts-rtl.html">Fonts and right-to-left</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-core.html">Kernel, events and functions</a>
+<a href="api-widgets.html" class="cur">Widgets, grid, menus and trees</a>
+<a href="api-windows.html">Movable windows</a>
+</nav>
+<main>
+<article>
+<h1>Widgets, grid, menus and trees</h1><p class="lead">The widgets, the data grid, the menu bar and menus, and the tree view.</p>
+<h2 id="widgets">Widgets<a class="anchor" href="#widgets">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Class</th><th>Attributes</th><th>Methods</th></tr></thead><tbody><tr><td><code>GUIFrame</code></td><td><code>nBgColor</code>, <code>nCornerRadius</code></td><td></td></tr><tr><td><code>GUIWindow</code></td><td><code>cTitle</code>, <code>nTitleColor</code>, <code>nTitleBgColor</code>, <code>nBorderColor</code></td><td><code>init(oKernel, nX, nY, nWidth, nHeight, cTitle)</code></td></tr><tr><td><code>GUILabel</code></td><td></td><td></td></tr><tr><td><code>GUIStatusBar</code></td><td><code>nBarColor</code></td><td></td></tr><tr><td><code>GUIButton</code></td><td><code>cOnClick</code>, <code>nBtnColor</code>, <code>nBtnHoverColor</code>, <code>nBtnPressColor</code>, <code>nCornerRadius</code></td><td><code>setOnClick(cHandler)</code>, <code>click()</code></td></tr><tr><td><code>GUITextBox</code></td><td><code>nMaxLength</code>, <code>nCursorPos</code></td><td><code>setText(cValue)</code> (moves the cursor to the end)</td></tr><tr><td><code>GUICheckBox</code></td><td><code>lChecked</code></td><td><code>toggle()</code>, <code>setChecked(lValue)</code>, <code>isChecked()</code></td></tr><tr><td><code>GUIListBox</code></td><td><code>aItems</code>, <code>nSelectedIndex</code>, <code>nItemHeight</code></td><td><code>addItem(cItem)</code>, <code>getSelected()</code>, <code>clear()</code>, <code>count()</code></td></tr><tr><td><code>GUIComboBox</code></td><td><code>aItems</code>, <code>nSelectedIndex</code>, <code>lExpanded</code></td><td><code>addItem(cItem)</code>, <code>getSelected()</code>, <code>clear()</code>, <code>count()</code></td></tr><tr><td><code>GUIProgressBar</code></td><td><code>nMinValue</code>, <code>nMaxValue</code>, <code>nValue</code>, <code>nBarColor</code></td><td><code>setValue(nValue)</code>, <code>value()</code></td></tr><tr><td><code>GUISpinner</code></td><td><code>nMinValue</code>, <code>nMaxValue</code>, <code>nValue</code>, <code>nStep</code></td><td><code>setValue(nValue)</code>, <code>value()</code>, <code>increase()</code>, <code>decrease()</code></td></tr><tr><td><code>GUISlider</code></td><td><code>nMinValue</code>, <code>nMaxValue</code>, <code>nValue</code></td><td><code>setValue(nValue)</code>, <code>value()</code></td></tr><tr><td><code>GUITabControl</code></td><td><code>aPages</code>, <code>aPageLabels</code>, <code>nActivePageIndex</code>, <code>nTabHeight</code></td><td><code>addPage(cTitle)</code> (returns the page number), <code>setPageLabel(nPage, cLabel)</code>, <code>activePage()</code></td></tr></tbody></table></div>
+<p><code>setValue()</code> limits the value to the range <code>nMinValue</code> to <code>nMaxValue</code>.</p>
+<h2 id="guigrid-class">GUIGrid Class<a class="anchor" href="#guigrid-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>aColumns</code></td><td><code>[]</code></td><td>List of <code>[cName, nWidth]</code></td></tr><tr><td><code>aRows</code></td><td><code>[]</code></td><td>List of rows (each row is a list of cells)</td></tr><tr><td><code>nCurrentRow</code>, <code>nCurrentCol</code></td><td><code>1</code></td><td>Current cell</td></tr><tr><td><code>lShowRowNumbers</code></td><td><code>true</code></td><td>Show the row numbers column</td></tr><tr><td><code>lEditable</code></td><td><code>true</code></td><td>Allow cell editing (ENTER, F2 or clicking the current cell)</td></tr><tr><td><code>lEditing</code>, <code>cEditText</code></td><td></td><td>Editing state</td></tr><tr><td><code>nHeaderHeight</code>, <code>nRowHeight</code>, <code>nRowNumWidth</code></td><td><code>28</code>, <code>24</code>, <code>40</code></td><td>Sizes</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addColumn(cName, nWidth)</code></td><td>Add a column</td></tr><tr><td><code>addRow(aRowData)</code></td><td>Add a row</td></tr><tr><td><code>setCell(nRow, nCol, cValue)</code>, <code>getCell(nRow, nCol)</code></td><td>Set/get a cell</td></tr><tr><td><code>rowCount()</code>, <code>columnCount()</code></td><td>Counts</td></tr><tr><td><code>deleteRow(nRow)</code></td><td>Delete a row (keeps the current row and scrolling valid)</td></tr><tr><td><code>selectCell(nRow, nCol)</code></td><td>Move the current cell (saves any edit in progress)</td></tr><tr><td><code>clearData()</code></td><td>Remove all rows</td></tr><tr><td><code>startEditing()</code>, <code>saveEdit()</code>, <code>cancelEdit()</code></td><td>Cell editing</td></tr></tbody></table></div>
+<p>Editing keys: ENTER saves, ESC cancels, TAB/Shift+TAB saves and moves to the next/previous cell.</p>
+<h2 id="guimenubar-class">GUIMenuBar Class<a class="anchor" href="#guimenubar-class">#</a></h2>
+<p>Menus are stored in <code>aMenus</code> (top-level menus and submenus); the methods use the menu index (<code>nMenu</code>).</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>createMenu(cTitle)</code></td><td>Add a top-level menu (its index is <code>getMenuCount()</code>)</td></tr><tr><td><code>addMenuItem(nMenu, cText, cHandler)</code></td><td>Add an item</td></tr><tr><td><code>addMenuItemWithShortcut(nMenu, cText, cHandler, cShortcut)</code></td><td>Add an item with a shortcut label</td></tr><tr><td><code>addMenuCheckbox(nMenu, cText, lChecked, cHandler)</code></td><td>Add a checkbox item</td></tr><tr><td><code>addMenuSeparator(nMenu)</code></td><td>Add a separator</td></tr><tr><td><code>addSubmenu(nMenu, cText)</code></td><td>Add a submenu; returns the submenu index (used to add its items)</td></tr><tr><td><code>getLastItem()</code></td><td>The last activated item (use it in a handler to read <code>lChecked</code> of a checkbox item)</td></tr><tr><td><code>getMenuCount()</code>, <code>getTopLevelCount()</code>, <code>getTopMenuIdx(nPos)</code></td><td>Menus information</td></tr><tr><td><code>openCurrentMenu()</code>, <code>closeMenu()</code></td><td>Open/close the selected menu</td></tr></tbody></table></div>
+<p>Keyboard: F2 opens the menu bar, arrows navigate, ENTER/SPACE activates, ESC closes.</p>
+<h2 id="guimenu-and-guimenuitem-classes">GUIMenu and GUIMenuItem Classes<a class="anchor" href="#guimenu-and-guimenuitem-classes">#</a></h2>
+<p><code>GUIMenu</code> (attributes: <code>cTitle</code>, <code>aItems</code>, <code>nSelectedIndex</code>) is a dropdown menu that can also be used alone: <code>addItem()</code>, <code>addNormalItem()</code>, <code>addCheckboxItem()</code>, <code>addSeparator()</code>, <code>addSubmenuItem()</code> (only <code>GUIMenuBar</code> opens submenus; a standalone menu shows the arrow), <code>show(nX, nY)</code>, <code>hide()</code>, <code>draw()</code>, <code>handleClick(nMouseX, nMouseY)</code>, <code>moveUp()</code>, <code>moveDown()</code>, <code>selectCurrent()</code>, <code>getSelectedItem()</code>.</p>
+<p><code>GUIMenuItem</code> attributes: <code>cText</code>, <code>cItemType</code>, <code>lEnabled</code>, <code>lChecked</code>, <code>cShortcut</code>, <code>cOnClick</code>, <code>nSubmenuIndex</code>.</p>
+<h2 id="guitreeview-and-guitreenode-classes">GUITreeView and GUITreeNode Classes<a class="anchor" href="#guitreeview-and-guitreenode-classes">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>GUITreeNode Method</th><th>Description</th></tr></thead><tbody><tr><td><code>init(cText)</code></td><td>Create a node</td></tr><tr><td><code>addChild(oNode)</code>, <code>addChildText(cText)</code></td><td>Add a child node (returns the child)</td></tr><tr><td><code>hasChildren()</code>, <code>childCount()</code></td><td>Children information</td></tr><tr><td><code>toggle()</code>, <code>expand()</code>, <code>collapse()</code>, <code>expandAll()</code>, <code>collapseAll()</code></td><td>Expand/collapse</td></tr></tbody></table></div>
+<p>GUITreeNode attributes: <code>cText</code>, <code>cIcon</code>, <code>aChildren</code>, <code>oParent</code>, <code>lExpanded</code>, <code>nLevel</code>, <code>vData</code> (user data).</p>
+<div class="tablewrap"><table><thead><tr><th>GUITreeView Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addRootNode(oNode)</code>, <code>addRootText(cText)</code></td><td>Add a root node (returns the node)</td></tr><tr><td><code>updateVisibleNodes()</code></td><td>Call it after changing the nodes from your code</td></tr><tr><td><code>getSelectedNode()</code>, <code>selectNode(oNode)</code></td><td>Selection</td></tr><tr><td><code>expandAll()</code>, <code>collapseAll()</code></td><td>Expand/collapse all nodes</td></tr></tbody></table></div>
+<p>Keyboard: arrows navigate, LEFT collapses (or selects the parent), RIGHT expands, ENTER/SPACE toggles.</p>
+<div class="pager"><a href="api-core.html"><small>Previous</small>Kernel, events and functions</a><a class="next" href="api-windows.html"><small>Next</small>Movable windows</a></div>
+<footer class="site">RayLibGUI - GUI widgets for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
